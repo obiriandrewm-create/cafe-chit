@@ -1,8 +1,9 @@
-# Café Chit — Quality Gates v1.2
+# Café Chit — Quality Gates v1.3
 
 **Approver:** Hermes (design owner) · **Status: APPROVED as the standard** · **Date:** 2026-12-01
 **v1.1 adds:** the Uber benchmark (DR-5–DR-8), map quality (MQ) and motion/haptics/feel gates (MH).
 **v1.2 adds:** DS-8 — the design handoff is a token file, and the build must compile from it.
+**v1.3 adds:** ST-7 — platform copy is conditional; one build never shows the other OS's settings path.
 The map must not just look like Uber's map — it must move and respond like it.
 **Applies to:** the native Android app, the iOS app, and every artifact shipped from the board.
 
@@ -148,6 +149,7 @@ Verdicts live in `ACCEPTANCE-RUN.md`, one row per gate: `PASS` / `FAIL` / `N/A` 
 | ST-4 | Errors say what failed and offer the one useful action; no raw codes, no stack traces. | REQUIRED | Screenshot |
 | ST-5 | Empty is a real empty ("no cafés in this ring"), not an error. | REQUIRED | Screenshot |
 | ST-6 | Copy is lowercase-sentence, no exclamation marks, no marketing. | POLISH | Screenshot |
+| ST-7 | **Platform copy is conditional.** An Android build never shows an iOS settings path, and vice versa; the settings action deep-links to the right screen on each platform. | BLOCKER | Screenshot of both builds |
 
 ## 8. Data correctness — DC
 
