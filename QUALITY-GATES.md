@@ -1,6 +1,8 @@
-# Café Chit — Quality Gates v1.0
+# Café Chit — Quality Gates v1.1
 
 **Approver:** Hermes (design owner) · **Status: APPROVED as the standard** · **Date:** 2026-12-01
+**v1.1 adds:** the Uber benchmark (DR-5–DR-8), map quality (MQ) and motion/haptics/feel gates (MH).
+The map must not just look like Uber's map — it must move and respond like it.
 **Applies to:** the native Android app, the iOS app, and every artifact shipped from the board.
 
 > I approve the *bar*, not the build. A build passes only when every **BLOCKER** has evidence in
@@ -42,6 +44,10 @@ Verdicts live in `ACCEPTANCE-RUN.md`, one row per gate: `PASS` / `FAIL` / `N/A` 
 | DR-2 | **Home test:** same panel. ≥2 say café app / list app; **0** say "map app". | BLOCKER | Same |
 | DR-3 | If no panel is available, Hermes does a side-by-side against Uber and GrokBot screenshots and records every delta in `ACCEPTANCE-RUN.md`. No panel and no delta log = fail. | BLOCKER | Delta log |
 | DR-4 | The three languages never blur: Uber is the **map feature**, GrokBot is the **shell**, Café Chit is the **palette**. The Map screen does not get GrokBot bubbles; Home does not get map chrome. | REQUIRED | Screenshot pair |
+| DR-5 | **Side-by-side against three real Uber screenshots** at the same crop (search state, sheet peek, selected pin). A delta log with ≤5 meaningful rows, each with a decision: match / deliberately differ / fix. | BLOCKER | Delta log + image pair |
+| DR-6 | **Map furniture ≤3 floating objects** (status pill, recenter FAB, sheet) plus attribution. Every extra control must be justified in one line or deleted. | BLOCKER | Screenshot annotated |
+| DR-7 | **3-second map test:** ≥2 of 3 people say "Uber / ride app" unprompted, without seeing the map first. | BLOCKER | Written result |
+| DR-8 | **Motion read:** the recording played at 0.25× shows intent in every transition — no linear camera, no decorative bounce, nothing animates that the user did not cause. | REQUIRED | Recording |
 
 ## 3. Map feature fidelity — MF
 
@@ -60,6 +66,38 @@ Verdicts live in `ACCEPTANCE-RUN.md`, one row per gate: `PASS` / `FAIL` / `N/A` 
 | MF-11 | Location puck: accuracy circle + dot + heading cone when available; one pulse on first fix; no pulse with reduced motion. | REQUIRED | Recording |
 | MF-12 | Previous pins stay on the map while a new search runs; the map is never blanked. | REQUIRED | Recording |
 | MF-13 | OSM + OpenFreeMap attribution visible on the Map screen. | BLOCKER | Screenshot |
+
+## 3b. Map quality — MQ (it has to work like a real map app)
+
+| ID | Gate | Tier | Verify by |
+|---|---|---|---|
+| MQ-1 | Road hierarchy and casing (motorway > primary > residential), labels legible at z14–16, no label collisions with pins or the ring label. | REQUIRED | Screenshot at 3 zooms |
+| MQ-2 | No tile seams, grey boxes, missing tiles or loading flicker at z12–18 in the test area. | BLOCKER | Recording, slow pan |
+| MQ-3 | Gestures are map-grade: pinch anchors under the fingers, double-tap zooms in, two-finger tap zooms out, fling continues with real velocity. | BLOCKER | Recording |
+| MQ-4 | POI density controlled — no third-party POI labels competing with our pins at z14+. | REQUIRED | Screenshot |
+| MQ-5 | Map is never blank: on cold start or a slow tile fetch, show the last camera snapshot or a paper placeholder, not grey. | REQUIRED | Recording |
+| MQ-6 | Geodesy: ring and pins stay true while panning/zooming; distance labels do not drift. | REQUIRED | Two screenshots + numbers |
+| MQ-7 | Attribution visible and tappable; no clipped legal text. | BLOCKER | Screenshot |
+| MQ-8 | Camera respects the sheet: centre of the *uncovered* map, not the screen centre, when framing results. | BLOCKER | Recording |
+
+## 3c. Motion, haptics & feel — MH (the part that makes it Uber and not a picture of Uber)
+
+| ID | Gate | Tier | Verify by |
+|---|---|---|---|
+| MH-1 | **A motion table exists**, one row per interaction: trigger → property → duration → curve/spring → reduced-motion behaviour → haptic. Prose does not count. | BLOCKER | Spec table |
+| MH-2 | Sheet drag tracks the finger 1:1 (no spring while dragging); on release it snaps with a spring, damping ratio 0.85–0.95, stiffness 300–450, overshoot ≤1 %. | BLOCKER | 240 fps recording, frame-stepped |
+| MH-3 | Camera bottom padding follows the sheet **in the same frame**; no visible lag at 60 or 120 Hz. | BLOCKER | High-speed recording / frame trace |
+| MH-4 | Every programmatic camera move is interruptible by a touch within one frame. | BLOCKER | Recording |
+| MH-5 | Durations: press 90–140 ms, selection 220 ms, sheet snap ≤320 ms, camera 300–450 ms, map fly ≤600 ms. Nothing longer except the deliberate fly. | REQUIRED | Spec + code |
+| MH-6 | No linear easing on camera or sheet; no default Material spec curves. Only the documented curves. | REQUIRED | Code + recording |
+| MH-7 | **A haptic map exists**: one row per interaction, the platform call, when it fires, and when it must **not** fire (scroll, pan, drag, hover). | BLOCKER | Table |
+| MH-8 | Haptics fire where they should: selection tick on pin/row tap and radius change; soft impact on sheet settle; error notification on denied/error; **none** on pan, zoom, scroll or hover. | BLOCKER | Debug haptic log + source |
+| MH-9 | Haptics are platform-native (Android `HapticFeedbackConstants`/`VibrationEffect`; iOS `UIFeedbackGenerator`) and respect the system haptics setting. | REQUIRED | Source |
+| MH-10 | Reduced motion: all travel/scale/pulse → 0 ms, state changes still legible, and nothing is communicated by haptic alone. | BLOCKER | Recording |
+| MH-11 | Frame budget: sheet drag and map pan hold 60 fps; no frame >32 ms; jank <5 % (`gfxinfo` / Instruments). On 120 Hz, no repeated dropped frames. | BLOCKER | Numbers |
+| MH-12 | Nothing animates a layout property (height/width/margin). Sheet, cards and markers animate transform/offset only. | BLOCKER | Code |
+| MH-13 | Gesture handoff: pinch → fling keeps velocity; sheet at full does not rubber-band past its limit; a second tap during an animation retargets, never queues. | REQUIRED | Recording |
+| MH-14 | Marker select: ~120 ms scale-in, no bounce; deselect ~180 ms; z-order change does not re-layer the whole map. | POLISH | Recording |
 
 ## 4. Home shell fidelity — HS
 
@@ -215,7 +253,7 @@ Any one of these fails the build on sight, regardless of the rest:
 |---|---|
 | **Standard approved by** | Hermes — design owner |
 | **Date** | 2026-12-01 |
-| **Version** | 1.0 |
+| **Version** | 1.1 |
 | **Final build approval** | pending — requires a completed `ACCEPTANCE-RUN.md` and a passing design read |
 
 *I set this bar. If the build clears it but still looks wrong to me next to Uber and GrokBot, it does not ship.*

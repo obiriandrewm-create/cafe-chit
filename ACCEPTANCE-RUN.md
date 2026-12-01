@@ -41,6 +41,36 @@ A row with no evidence is `FAIL` (HE-1).
 | MF-12 | | | |
 | MF-13 | | | |
 
+## MQ — map quality
+| ID | Verdict | Evidence | Notes |
+|---|---|---|---|
+| MQ-1 | | | |
+| MQ-2 | | | |
+| MQ-3 | | | |
+| MQ-4 | | | |
+| MQ-5 | | | |
+| MQ-6 | | | |
+| MQ-7 | | | |
+| MQ-8 | | | |
+
+## MH — motion, haptics & feel
+| ID | Verdict | Evidence | Notes |
+|---|---|---|---|
+| MH-1 | | | table: |
+| MH-2 | | | spring: |
+| MH-3 | | | |
+| MH-4 | | | |
+| MH-5 | | | |
+| MH-6 | | | |
+| MH-7 | | | haptic map: |
+| MH-8 | | | |
+| MH-9 | | | |
+| MH-10 | | | |
+| MH-11 | | | jank %: |
+| MH-12 | | | |
+| MH-13 | | | |
+| MH-14 | | | |
+
 ## HS — home shell
 | ID | Verdict | Evidence | Notes |
 |---|---|---|---|

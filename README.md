@@ -20,7 +20,7 @@ Rust data core). The previous Capacitor/WebView build is retired.
 | File | What it is |
 |---|---|
 | [`DESIGN-BRIEF.md`](DESIGN-BRIEF.md) | The product and visual contract: two surfaces, references, palette, interaction rules, non-goals. |
-| [`QUALITY-GATES.md`](QUALITY-GATES.md) | The bar. 80+ gates across design, native behaviour, states, data, performance, offline, accessibility, parity and ship hygiene. Approved by Hermes as design owner. |
+| [`QUALITY-GATES.md`](QUALITY-GATES.md) | The bar. 100+ gates across design, map quality, motion/haptics, native behaviour, states, data, performance, offline, accessibility, parity and ship hygiene. Approved by Hermes as design owner. |
 | [`ACCEPTANCE-RUN.md`](ACCEPTANCE-RUN.md) | The per-build evidence sheet. One row per gate, verdict + artifact. A gate without evidence fails. |
 
 ## The short version of the bar
