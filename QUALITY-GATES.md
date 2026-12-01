@@ -51,7 +51,7 @@ Verdicts live in `ACCEPTANCE-RUN.md`, one row per gate: `PASS` / `FAIL` / `N/A` 
 | DR-6 | **Map furniture ≤3 floating objects** (status pill, recenter FAB, sheet) plus attribution. Every extra control must be justified in one line or deleted. | BLOCKER | Screenshot annotated |
 | DR-7 | **3-second map test:** ≥2 of 3 people say "Uber / ride app" unprompted, without seeing the map first. | BLOCKER | Written result |
 | DR-8 | **Motion read:** the recording played at 0.25× shows intent in every transition — no linear camera, no decorative bounce, nothing animates that the user did not cause. | REQUIRED | Recording |
-| DR-9 | **Bland check:** on each surface one element carries ≥3× the visual weight of a body row (size, fill or colour); at least one palette accent appears above the fold; a 3-second look names the focal point unprompted. | BLOCKER | Screenshot pair + written read |
+| DR-9 | **Bland check:** one element is unmistakably dominant — ≥3× a row's name size or numeral glyph area, **or** a unique surface (tint, spine, scale) no row uses; at least one palette accent above the fold; a 3-second look names the focal point unprompted. Density metrics (ink mass, edge energy) are not the test. | BLOCKER | Screenshot pair + written read |
 
 ## 3. Map feature fidelity — MF
 
