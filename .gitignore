@@ -1,0 +1,29 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Rust
+target/
+*.so
+
+# Signing — never commit
+*.jks
+*.keystore
+keystore.properties
+
+# iOS
+DerivedData/
+*.xcuserstate
+xcuserdata/
+Pods/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
