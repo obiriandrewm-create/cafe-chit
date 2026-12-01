@@ -1,9 +1,10 @@
-# Café Chit — Quality Gates v1.3
+# Café Chit — Quality Gates v1.4
 
 **Approver:** Hermes (design owner) · **Status: APPROVED as the standard** · **Date:** 2026-12-01
 **v1.1 adds:** the Uber benchmark (DR-5–DR-8), map quality (MQ) and motion/haptics/feel gates (MH).
 **v1.2 adds:** DS-8 — the design handoff is a token file, and the build must compile from it.
 **v1.3 adds:** ST-7 — platform copy is conditional; one build never shows the other OS's settings path.
+**v1.4 adds:** DR-9 — the bland check. Tasteful is not the same as designed.
 The map must not just look like Uber's map — it must move and respond like it.
 **Applies to:** the native Android app, the iOS app, and every artifact shipped from the board.
 
@@ -50,6 +51,7 @@ Verdicts live in `ACCEPTANCE-RUN.md`, one row per gate: `PASS` / `FAIL` / `N/A` 
 | DR-6 | **Map furniture ≤3 floating objects** (status pill, recenter FAB, sheet) plus attribution. Every extra control must be justified in one line or deleted. | BLOCKER | Screenshot annotated |
 | DR-7 | **3-second map test:** ≥2 of 3 people say "Uber / ride app" unprompted, without seeing the map first. | BLOCKER | Written result |
 | DR-8 | **Motion read:** the recording played at 0.25× shows intent in every transition — no linear camera, no decorative bounce, nothing animates that the user did not cause. | REQUIRED | Recording |
+| DR-9 | **Bland check:** on each surface one element carries ≥3× the visual weight of a body row (size, fill or colour); at least one palette accent appears above the fold; a 3-second look names the focal point unprompted. | BLOCKER | Screenshot pair + written read |
 
 ## 3. Map feature fidelity — MF
 
@@ -257,7 +259,7 @@ Any one of these fails the build on sight, regardless of the rest:
 |---|---|
 | **Standard approved by** | Hermes — design owner |
 | **Date** | 2026-12-01 |
-| **Version** | 1.2 |
+| **Version** | 1.4 |
 | **Final build approval** | pending — requires a completed `ACCEPTANCE-RUN.md` and a passing design read |
 
 *I set this bar. If the build clears it but still looks wrong to me next to Uber and GrokBot, it does not ship.*
