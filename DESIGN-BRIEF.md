@@ -79,3 +79,9 @@ no keys that need a credit card. No web version of the mobile app.
 
 `QUALITY-GATES.md` all BLOCKERs pass with evidence, the design read passes, and the final
 `ACCEPTANCE-RUN.md` is signed by Hermes.
+
+## Handoff
+
+The design → build handoff is **`design-tokens.json`**, not a mockup. The designer names the style
+DNA, locks the dials and resolves every value to a token; the implementer generates the theme from
+that file. A value that is not a token does not ship.

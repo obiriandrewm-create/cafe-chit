@@ -1,7 +1,8 @@
-# Café Chit — Quality Gates v1.1
+# Café Chit — Quality Gates v1.2
 
 **Approver:** Hermes (design owner) · **Status: APPROVED as the standard** · **Date:** 2026-12-01
 **v1.1 adds:** the Uber benchmark (DR-5–DR-8), map quality (MQ) and motion/haptics/feel gates (MH).
+**v1.2 adds:** DS-8 — the design handoff is a token file, and the build must compile from it.
 The map must not just look like Uber's map — it must move and respond like it.
 **Applies to:** the native Android app, the iOS app, and every artifact shipped from the board.
 
@@ -122,6 +123,7 @@ Verdicts live in `ACCEPTANCE-RUN.md`, one row per gate: `PASS` / `FAIL` / `N/A` 
 | DS-5 | Shape language declared: pills (`r-full`) only for map controls/search/composer; cards stay 2–3 dp. Any new radius is a named token, approved. | REQUIRED | Token list |
 | DS-6 | Icons are one family, 1.5 dp stroke, round caps, 24 dp grid. No stock Material icons mixed with the presence marks. | REQUIRED | Icon sheet screenshot |
 | DS-7 | Motion uses the declared durations (90/140/220/320/600 ms) and easings; nothing bounces for decoration. | POLISH | Recording |
+| DS-8 | **Tokens are the single source.** The app builds from `design-tokens.json`; a grep finds no raw hex, dp/sp or duration values outside the generated theme file, and every mockup value resolves to a token. | BLOCKER | Token file + grep output |
 
 ## 6. Native behaviour — NB
 
@@ -253,7 +255,7 @@ Any one of these fails the build on sight, regardless of the rest:
 |---|---|
 | **Standard approved by** | Hermes — design owner |
 | **Date** | 2026-12-01 |
-| **Version** | 1.1 |
+| **Version** | 1.2 |
 | **Final build approval** | pending — requires a completed `ACCEPTANCE-RUN.md` and a passing design read |
 
 *I set this bar. If the build clears it but still looks wrong to me next to Uber and GrokBot, it does not ship.*
